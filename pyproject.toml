@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pycortex"
+version = "1.0.0"
+description = "Python wrapper for Cortex Motion Capture SDK"
+authors = [{name = "PyCortex Contributors", email = "pycortex@example.com"}]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.8"
+keywords = ["motion-capture", "cortex", "sdk", "real-time", "3d", "tracking", "biomechanics"]
+
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Human Machine Interfaces",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+dependencies = []
+
+[project.optional-dependencies]
+visualization = ["numpy>=1.20.0", "matplotlib>=3.5.0"]
+dev = ["pytest>=6.0", "black>=22.0", "flake8>=4.0", "mypy>=0.900"]
+all = ["numpy>=1.20.0", "matplotlib>=3.5.0"]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/pycortex"
+Repository = "https://github.com/yourusername/pycortex"
+Documentation = "https://github.com/yourusername/pycortex#readme"
+"Bug Reports" = "https://github.com/yourusername/pycortex/issues"
+
+[project.scripts]
+pycortex-test = "examples.test:main"
+pycortex-demo = "examples.stream_markers:main"
+pycortex-config = "pycortex.config:save_example_config"
+
+[tool.setuptools]
+packages = ["pycortex", "examples"]
+zip-safe = false
+
+[tool.setuptools.package-data]
+pycortex = ["*.dll", "*.json"]
+
+[tool.black]
+line-length = 100
+target-version = ['py38']
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true

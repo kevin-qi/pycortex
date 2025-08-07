@@ -1,0 +1,20 @@
+# Include additional files in the package distribution
+
+# Include the README and license
+include README.md
+include LICENSE
+
+# Include example configuration
+include cortex_config.json
+
+# Include all DLL files (for bundled distribution)
+recursive-include pycortex *.dll
+
+# Include examples
+recursive-include examples *.py
+
+# Exclude development and build files
+exclude *.pyc
+exclude .gitignore
+recursive-exclude * __pycache__
+recursive-exclude * *.py[co]
